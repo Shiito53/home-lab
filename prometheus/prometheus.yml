@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus health'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'grafana health'
+    static_configs:
+      - targets: ['grafana:3000']
+
+  - job_name: 'windows host'
+    static_configs:
+      - targets: ['host.docker.internal:9182']
+    metrics_path: /metrics
